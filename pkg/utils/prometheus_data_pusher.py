@@ -276,7 +276,7 @@ class KubernetesMetricsGenerator:
         }
 
         # Pod status (0=Pending, 1=Running, 2=Succeeded, 3=Failed)
-        pod_status = random.choice([1, 1, 1, 1, 1, 0, 2])  # Mostly running
+        pod_status = secrets.choice([1, 1, 1, 1, 1, 0, 2])  # Mostly running
         phase_label = phase_mapping[pod_status]
         metrics.append({
             'metric': {**labels, '__name__': 'kube_pod_status_phase', "phase":phase_label},
@@ -285,7 +285,7 @@ class KubernetesMetricsGenerator:
         })
 
         # Container restarts
-        restarts = random.randint(0, 10)
+        restarts = secrets.randbelow(0, 10)
         metrics.append({
             'metric': {**labels, '__name__': 'kube_pod_container_status_restarts_total'},
             'values': [float(restarts)],
@@ -299,7 +299,7 @@ class KubernetesMetricsGenerator:
         metrics = []
 
         # Node CPU capacity
-        cpu_capacity = random.choice([4, 8, 16, 32, 64])
+        cpu_capacity = secrets.choice([4, 8, 16, 32, 64])
         metrics.append({
             'metric': {**node_labels, '__name__': 'kube_node_status_capacity_cpu_cores'},
             'values': [float(cpu_capacity)],
@@ -315,7 +315,7 @@ class KubernetesMetricsGenerator:
         })
 
         # Node condition (1=Ready, 0=NotReady)
-        node_ready = random.choices([1, 0], weights=[0.99, 0.01])[0]
+        node_ready = secrets.SystemRandom().choices([1, 0], weights=[0.99, 0.01])[0]
         metrics.append({
             'metric': {**node_labels, '__name__': 'kube_node_status_condition', 'condition': 'Ready'},
             'values': [float(node_ready)],
@@ -329,7 +329,7 @@ class KubernetesMetricsGenerator:
         all_metrics = []
 
         for cluster in self.clusters:
-            region = random.choice(self.regions)
+            region = secrets.choice(self.regions)
             environment = random.choice(self.environments)
 
             # Generate node metrics
