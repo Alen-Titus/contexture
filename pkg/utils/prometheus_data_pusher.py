@@ -330,7 +330,7 @@ class KubernetesMetricsGenerator:
 
         for cluster in self.clusters:
             region = random.choice(self.regions)
-            environment = random.choice(self.environments)
+            environment = secrets.choice(self.environments)
 
             # Generate node metrics
             for node_id in range(1, min(self.config.nodes_per_cluster + 1, 11)):  # Limit for initial testing
@@ -340,7 +340,7 @@ class KubernetesMetricsGenerator:
                     'node': node_name,
                     'region': region,
                     'environment': environment,
-                    'instance_type': random.choice(['t3.large', 't3.xlarge', 'm5.large', 'm5.xlarge', 'c5.2xlarge'])
+                    'instance_type': secrets.choice(['t3.large', 't3.xlarge', 'm5.large', 'm5.xlarge', 'c5.2xlarge'])
                 }
                 all_metrics.extend(self.generate_node_metrics(timestamp, node_labels))
 
@@ -348,10 +348,10 @@ class KubernetesMetricsGenerator:
             for namespace in self.namespaces[:min(self.config.namespaces_per_cluster, 5)]:  # Limit for initial testing
                 for pod_id in range(1, min(self.config.pods_per_namespace + 1, 6)):  # Limit for initial testing
                     pod_name = self._generate_pod_name(namespace, pod_id)
-                    node_name = self._generate_node_name(cluster, random.randint(1, min(self.config.nodes_per_cluster, 10)))
+                    node_name = self._generate_node_name(cluster, secrets.randbelow(1, min(self.config.nodes_per_cluster, 10)))
 
                     for container_id in range(1, min(self.config.containers_per_pod + 1, 3)):
-                        container_name = random.choice(self.container_names)
+                        container_name = secrets.choice(self.container_names)
 
                         labels = {
                             'cluster': cluster,
@@ -362,7 +362,7 @@ class KubernetesMetricsGenerator:
                             'region': region,
                             'environment': environment,
                             'app': pod_name.split('-')[0],
-                            'version': f"v{random.randint(1, 5)}.{random.randint(0, 10)}.{random.randint(0, 20)}"
+                            'version': f"v{secrets.randbelow(1, 5)}.{secrets.randbelow(0, 10)}.{secrets.randbelow(0, 20)}"
                         }
 
                         all_metrics.extend(self.generate_cpu_metrics(timestamp, labels))
