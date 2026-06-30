@@ -138,7 +138,7 @@ class KubernetesMetricsGenerator:
         })
 
         # CPU throttling
-        throttle_count = random.randint(0, 1000)
+        throttle_count = secrets.randbelow(0, 1000)
         metrics.append({
             'metric': {**labels, '__name__': 'container_cpu_cfs_throttled_seconds_total'},
             'values': [float(throttle_count)],
@@ -153,7 +153,7 @@ class KubernetesMetricsGenerator:
         mountpoints = ["/", "/var/lib", "/data"]
 
         for mount in mountpoints:
-            total_bytes = random.randint(50, 500) * 1024 * 1024 * 1024  # 50–500 GB
+            total_bytes = secrets.randbelow(50, 500) * 1024 * 1024 * 1024  # 50–500 GB
             used_ratio = random.uniform(0.3, 0.9)
             avail_bytes = int(total_bytes * (1 - used_ratio))
 
@@ -162,7 +162,7 @@ class KubernetesMetricsGenerator:
                     **node_labels,
                     "__name__": "node_filesystem_size_bytes",
                     "mountpoint": mount,
-                    "fstype": random.choice(["ext4", "xfs"]),
+                    "fstype": secrets.choice(["ext4", "xfs"]),
                 },
                 "values": [float(total_bytes)],
                 "timestamps": [timestamp],
@@ -173,7 +173,7 @@ class KubernetesMetricsGenerator:
                     **node_labels,
                     "__name__": "node_filesystem_avail_bytes",
                     "mountpoint": mount,
-                    "fstype": random.choice(["ext4", "xfs"]),
+                    "fstype": secrets.choice(["ext4", "xfs"]),
                 },
                 "values": [float(avail_bytes)],
                 "timestamps": [timestamp],
@@ -187,7 +187,7 @@ class KubernetesMetricsGenerator:
         metrics = []
 
         # Memory usage in bytes
-        memory_usage = random.randint(100 * 1024 * 1024, 8 * 1024 * 1024 * 1024)  # 100MB to 8GB
+        memory_usage = secrets.randbelow(100 * 1024 * 1024, 8 * 1024 * 1024 * 1024)  # 100MB to 8GB
         metrics.append({
             'metric': {**labels, '__name__': 'container_memory_usage_bytes'},
             'values': [float(memory_usage)],
