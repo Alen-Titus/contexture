@@ -38,7 +38,7 @@ OLLAMA_CONFIG = load_ollama_config()
 OLLAMA_URL = OLLAMA_CONFIG.get("ollama_url", "http://localhost:11434/api/generate")
 OLLAMA_MODEL = OLLAMA_CONFIG.get("ollama_model", "mistral")
 
-PROMQL_PATTERN = r"```(?:promql)?\s*(.*?)\s*```"
+PROMQL_PATTERN = r"```(?:promql)?[ \t]*?([^\n]*??)[ \t]*?```"
 
 # STEP 1: Ask Ollama to convert NL → PromQL
 def get_promql_from_ollama(question: str) -> tuple:
