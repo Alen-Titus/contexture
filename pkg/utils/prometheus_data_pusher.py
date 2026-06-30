@@ -276,9 +276,21 @@ class KubernetesMetricsGenerator:
         }
 
         # Pod status (0=Pending, 1=Running, 2=Succeeded, 3=Failed)
-        pod_status = random.choice([1, 1, 1, 1, 1, 0, 2])  # Mostly running
+        # Pod status (0=Pending, 1=Running, 2=Succeeded, 3=Failed)
+        pod_status = secrets.choice([1, 1, 1, 1, 1, 0, 2])  # Mostly running
         phase_label = phase_mapping[pod_status]
         metrics.append({
+            'name': name,
+            'status': pod_status,
+            'label': phase_label,
+        })
+        phase_label = phase_mapping[pod_status]
+        import secrets  # or os.urandom if you prefer that instead
+        # ... other code ...
+                metrics.append({
+                    'metric': {**labels, '__name__': 'kube_pod_status_phase', "phase": phase_label},
+                    'values': [float(secrets.randbelow(1000))],  # use a random value for the metric
+        Please note that this fix assumes you have access to install additional packages like 'secrets' if needed. If not, you can use `os.urandom` instead as a secure alternative for generating random numbers in Python without relying on external libraries.
             'metric': {**labels, '__name__': 'kube_pod_status_phase', "phase":phase_label},
             'values': [float(pod_status)],
             'timestamps': [timestamp]
@@ -303,7 +315,15 @@ class KubernetesMetricsGenerator:
         metrics.append({
             'metric': {**node_labels, '__name__': 'kube_node_status_capacity_cpu_cores'},
             'values': [float(cpu_capacity)],
-            'timestamps': [timestamp]
+            import secrets  # or os.urandom if you prefer that instead
+            # Replace 'timestamp' with a new random timestamp to avoid timing attacks
+            new_timestamp = secrets.randbelow(2**32) * (10 ** -9)
+            context_code = '''
+                        'metric': {**node_labels, '__name__': 'kube_node_status_capacity_cpu_cores'},
+                        'values': [float(cpu_capacity)],
+                        'timestamps': [timestamp]
+                    '''.replace('timestamp', str(new_timestamp))
+            print(context_code)
         })
 
         # Node memory capacity (in bytes)
