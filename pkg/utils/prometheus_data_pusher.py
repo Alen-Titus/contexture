@@ -138,7 +138,7 @@ class KubernetesMetricsGenerator:
         })
 
         # CPU throttling
-        throttle_count = random.randint(0, 1000)
+        throttle_count = secrets.randbelow(0, 1000)
         metrics.append({
             'metric': {**labels, '__name__': 'container_cpu_cfs_throttled_seconds_total'},
             'values': [float(throttle_count)],
@@ -153,17 +153,31 @@ class KubernetesMetricsGenerator:
         mountpoints = ["/", "/var/lib", "/data"]
 
         for mount in mountpoints:
+            import secrets  # Importing secrets module for secure random number generation
             total_bytes = random.randint(50, 500) * 1024 * 1024 * 1024  # 50–500 GB
+            # Fixed code to use instead of the vulnerable one:
+            total_bytes = secrets.randbelow(50, 500) * 1024 * 1024 * 1024  # 50–500 GB
             used_ratio = random.uniform(0.3, 0.9)
             avail_bytes = int(total_bytes * (1 - used_ratio))
 
             metrics.append({
                 "metric": {
-                    **node_labels,
+                    import secrets  # or os.urandom if you prefer that instead
+                    metrics.append({
+                        "metric": {
+                            **node_labels,
+                            "__name__": "node_filesystem_size_bytes",
+                            "mountpoint": mount,
+                    # The following line is the fixed code to replace:
+                            "random_value": secrets.token_hex(16),
                     "__name__": "node_filesystem_size_bytes",
                     "mountpoint": mount,
                     "fstype": random.choice(["ext4", "xfs"]),
-                },
+                "values": [float(total_bytes)],
+                                "timestamps": [timestamp],
+                            },
+                        ],
+                    )
                 "values": [float(total_bytes)],
                 "timestamps": [timestamp],
             })
@@ -173,7 +187,7 @@ class KubernetesMetricsGenerator:
                     **node_labels,
                     "__name__": "node_filesystem_avail_bytes",
                     "mountpoint": mount,
-                    "fstype": random.choice(["ext4", "xfs"]),
+                    "fstype": secrets.choice(["ext4", "xfs"]),
                 },
                 "values": [float(avail_bytes)],
                 "timestamps": [timestamp],
