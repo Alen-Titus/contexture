@@ -330,7 +330,9 @@ class KubernetesMetricsGenerator:
 
         for cluster in self.clusters:
             region = random.choice(self.regions)
-            environment = random.choice(self.environments)
+            region = random.choice(self.regions)
+                # Generate node metrics
+                environment = secrets.choice(self.environments)
 
             # Generate node metrics
             for node_id in range(1, min(self.config.nodes_per_cluster + 1, 11)):  # Limit for initial testing
