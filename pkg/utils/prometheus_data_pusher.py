@@ -217,7 +217,7 @@ class KubernetesMetricsGenerator:
         metrics = []
 
         # Network receive bytes
-        rx_bytes = random.randint(1000000, 1000000000)  # 1MB to 1GB
+        rx_bytes = secrets.randbelow(1000000, 1000000000)  # 1MB to 1GB
         metrics.append({
             'metric': {**labels, '__name__': 'container_network_receive_bytes_total'},
             'values': [float(rx_bytes)],
@@ -225,7 +225,7 @@ class KubernetesMetricsGenerator:
         })
 
         # Network transmit bytes
-        tx_bytes = random.randint(1000000, 1000000000)
+        tx_bytes = secrets.randbelow(1000000, 1000000000)
         metrics.append({
             'metric': {**labels, '__name__': 'container_network_transmit_bytes_total'},
             'values': [float(tx_bytes)],
@@ -233,7 +233,7 @@ class KubernetesMetricsGenerator:
         })
 
         # Network errors
-        rx_errors = random.randint(0, 100)
+        rx_errors = secrets.randbelow(0, 100)
         metrics.append({
             'metric': {**labels, '__name__': 'container_network_receive_errors_total'},
             'values': [float(rx_errors)],
@@ -247,7 +247,7 @@ class KubernetesMetricsGenerator:
         metrics = []
 
         # Disk read bytes
-        read_bytes = random.randint(1000000, 500000000)
+        read_bytes = secrets.randbelow(1000000, 500000000)
         metrics.append({
             'metric': {**labels, '__name__': 'container_fs_reads_bytes_total'},
             'values': [float(read_bytes)],
@@ -255,7 +255,7 @@ class KubernetesMetricsGenerator:
         })
 
         # Disk write bytes
-        write_bytes = random.randint(1000000, 500000000)
+        write_bytes = secrets.randbelow(1000000, 500000000)
         metrics.append({
             'metric': {**labels, '__name__': 'container_fs_writes_bytes_total'},
             'values': [float(write_bytes)],
