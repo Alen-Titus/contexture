@@ -362,7 +362,7 @@ class KubernetesMetricsGenerator:
                             'region': region,
                             'environment': environment,
                             'app': pod_name.split('-')[0],
-                            'version': f"v{random.randint(1, 5)}.{random.randint(0, 10)}.{random.randint(0, 20)}"
+                            'version': f"v{secrets.randbelow(1, 5)}.{secrets.randbelow(0, 10)}.{secrets.randbelow(0, 20)}"
                         }
 
                         all_metrics.extend(self.generate_cpu_metrics(timestamp, labels))
@@ -373,7 +373,7 @@ class KubernetesMetricsGenerator:
                         all_metrics.extend(self.generate_node_filesystem_metrics(timestamp, node_labels))
 
         for source in self.services:
-            dest = random.choice([s for s in self.services if s != source])
+            dest = secrets.choice([s for s in self.services if s != source])
             all_metrics.extend(self.generate_istio_metrics(timestamp, source, dest, labels))
         
         return all_metrics
